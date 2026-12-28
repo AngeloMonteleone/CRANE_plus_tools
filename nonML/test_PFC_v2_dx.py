@@ -24,23 +24,32 @@ day = now.day
 
 start = time.time()
 
+#This code perform a convergence study in dx. The fixed parameters are constants of the PFC model (version #2). The width of the domain is kept constant, while
+#"steps_to_test" is the number of collocation points to test
+#python test_PFC_v2_dx.py --timestep 0.01 --width 128 --steps_to_test 128 256 394 --t_stop 50 --number_of_frames 20 --n_seeds 5
 parser = argparse.ArgumentParser()
-parser.add_argument("--timestep",type=float)
+#PFC parameters
 parser.add_argument("--lambd",type=float,default = 0.6)
 parser.add_argument("--kappa",type=float, default = 0.46)
 parser.add_argument("--delta",type=float, default = 1)
 parser.add_argument("--beta",type=float, default = 0.66)
-parser.add_argument("--width",type=int)
-parser.add_argument("--steps_to_test", nargs='+', type=int)
 parser.add_argument("--correct",type=int, default = 0)
 parser.add_argument("--base_state",type=float, default = 0.849)
 parser.add_argument("--mult",type=float, default = 4*np.pi/np.sqrt(3))
+
+#convergence study parameters
+parser.add_argument("--timestep",type=float)
+parser.add_argument("--width",type=int)
+parser.add_argument("--steps_to_test", nargs='+', type=int)
 parser.add_argument("--t_stop",type=int)
 parser.add_argument("--number_of_frames",type=int)
 parser.add_argument("--save_dir",type=str)
 parser.add_argument("--n_seeds",type=int)
-parser.add_argument("--angle",type=float, default = 0)
+
 parser.add_argument("--mode", type=str, default = "rand")
+#needed if "mode" is set to "GB"
+parser.add_argument("--angle",type=float, default = 0)
+#needed if "mode" is set to "load"
 parser.add_argument("--profile_to_load", type=str, default = "")
 args = parser.parse_args()
 
@@ -121,7 +130,8 @@ else:
 for ind in range(len(steps_to_test)):
     steps = steps_to_test[ind]
     PFC_obj = PFC_hex_v2(steps,args.lambd,args.kappa,args.delta)
-    x_arr = np.linspace(0, width, steps) - width/2#NB:con l'inizializzazione di Maik e' importante centrare la griglia nell'origine
+    #create a grid centered at the origin
+    x_arr = np.linspace(0, width, steps) - width/2
     y_arr = np.linspace(0, width, steps) - width/2
 
     y, x = np.meshgrid(x_arr, y_arr)
@@ -147,6 +157,8 @@ for ind in range(len(steps_to_test)):
             qy[i,j] = q[j]
             q2[i,j] = q[i]**2 + q[j]**2
 
+    #choose whether to use randomly placed seeds, one seed at the center, a grain boundary (two seeds at the same y coordiate, with different x coordinate or load
+    #a state from an npy file
     if(args.mode.startswith("rand")):
         PFC_obj.init_random_crystal_seeds(args.base_state,mod,x,y,steps,width,args.n_seeds,args.mult)
     elif(args.mode.startswith("center")):
@@ -183,12 +195,14 @@ for ind in range(len(steps_to_test)):
                 if(ind==0):
                     reference_evo.append(PFC_obj.psi)
                 else:
+                    #Here we interpolate the simulation with respect to the reference value of dx so that they can be compared and the error can be computed
                     interp_func = scipy.interpolate.RegularGridInterpolator((x_arr,y_arr),PFC_obj.psi,method='linear',bounds_error = 'false',fill_value=np.nan)#controlla la fill value: nan potrebbe fare casini
                     psi_coarse_on_fine = interp_func((x_fine,y_fine))
                     compare = psi_coarse_on_fine - reference_evo[n]
                     Error.append(np.linalg.norm(compare,1))
 
-            energy.append(np.mean(PFC_obj.energy_density(q2)))#Non sono sicuro se ci vada dx*dy o meno
+            #Relevant quantities to study (energy, global extrema and average)
+            energy.append(np.mean(PFC_obj.energy_density(q2)))
             avg.append(np.mean(PFC_obj.psi))
             mins.append(np.min(PFC_obj.psi))
             maxs.append(np.max(PFC_obj.psi))
@@ -201,6 +215,7 @@ for ind in range(len(steps_to_test)):
         PFC_obj.update(dt,args.beta,q2)#si puo vedere se spostare questo eventualmente all'inizio del loop, per evitare di salvare informazioni su uno stato iniziale non proprio perfetto (vedi il gradino di energia che cé al primo step nel test a epsilon diversi)'
         count+=1
         t+=dt
+    #to compare relevant quantities between the different values of dx
     energies.append(energy)
     maxima.append(maxs)
     minima.append(mins)
@@ -208,15 +223,16 @@ for ind in range(len(steps_to_test)):
         Errors.append(Error)
     labels.append(r'N={}$'.format(width,steps))
 
+    #save, for reference, difference between initial energy and final energy
     with open(args.save_dir + "/results.txt", "a") as f:
         print(r'$\L={}, \N={}, |F[\psi(t_N)] - F[\psi(t_1)]| = {}$'.format(width,steps,abs(energy[-1]-energy[1])),file=f)
-    #for i in range(5):
-        #print(energy[i])
     print("Elapsed: {:.2f}s".format(time.time()-start))
 
+#Here I use a function from my plotting library (there might be conflicts between different versions)
 make_plot(times,energies,r'$t$',r'$F[\psi]$',labels,1,args.save_dir,"total_energy")
 make_plot(times,maxima,r'$t$',r'$max(\psi)$',labels,1,args.save_dir, "maxima")
 make_plot(times,minima,r'$t$',r'$min(\psi)$',labels,1,args.save_dir, "minima")
+
 if(check_norm):
     make_plot(times,Errors,r'$t$',r'$E(t;\Delta x)$',labels[1:],1,args.save_dir, "Errors")
 
