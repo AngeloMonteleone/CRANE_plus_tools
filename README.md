@@ -1,6 +1,10 @@
 # CRANE_plus_tools 
-Repository related to non Machine Learning computations for my Master's Thesis
+Repository related to non Machine Learning computations for my Master's Thesis. There are two main directories:
+- nonML: for strictly non Machine Learning studies, such as convergence tests for my simulations and analyisis of the phase space of the PFC model
+- CRANE: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. It is meant to be merged with the content of the repository ![CRANE](https://github.com/dlanzo/CRANE), developed my Daniele Lanzoni, one of the co-supervisors of my Thesis
 
+# CRANE
+# nonML
 ## Convergence studies
 To perform a convergence study of the PFC model, using the PFC_hex_v2 class of the _PFC_classes_ library use the codes
 - test_PFC_v2_dt.py for time convergence
@@ -22,5 +26,7 @@ The 2D PFC model has a phase diagram allowing for three different phases to form
   <img height=350 src="nonML/images/results.png">
 </p>
 
+## Geometry tests
+The code _test_PFC_v2_geometry.py_ is similar to the previous ones, but it is meant to be used on larger domains (possibly with the aid of HPC tools). The PFC model encodes a natural anisotropy, so a circular shaped domain will not evolve maitaining its shape, but will developed some facets which grow into dendrites over time. The initial shape and orientation of the seed influences the shape at longer time intervals. We report here two examples of a triangle shaped seed with different orientations  
 ## References
 - 3MS group at TU Dresden, GitLab, https://gitlab.com/3ms-group/hybrid-pfc/-/blob/master/simulation/Pre/parameter/Pre_modelParameters.m?ref_type=heads
