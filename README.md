@@ -4,6 +4,9 @@ Repository related to non Machine Learning computations for my Master's Thesis. 
 - CRANE: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. It is meant to be merged with the content of the repository [CRANE](https://github.com/dlanzo/CRANE), developed my Daniele Lanzoni, one of the co-supervisors of my Thesis
 
 # CRANE
+## Dataset production
+## Principal wavenumber analysis
+
 # nonML
 ## Convergence studies
 To perform a convergence study of the PFC model, using the PFC_hex_v2 class of the _PFC_classes_ library use the codes
