@@ -8,8 +8,35 @@ Repository related to non Machine Learning computations for my Master's Thesis. 
 There are two codes to produce a dataset:
 - _test_dataset.py_ using the class PFC_hex
 - _test_dataset_v2.py_ using the class PFC_hex_v2
-The code structure is similar, with some parameters devoted to the constants of the PFC model and others to the scope of the simulation
-
+The code structure is similar, with some parameters devoted to the constants of the PFC model and others to the scope of the simulation. The CRANE code requires for training a txt file with the locations of the data. For instance you can store the datasets as in:
+```console
+data/mydata/evo_0
+    data/mydata/evo_0/frame_0.npy
+    data/mydata/evo_0/frame_1.npy
+    data/mydata/evo_0/frame_2.npy
+    .
+    .
+    .
+data/mydata/evo_1
+    data/mydata/evo_1/frame_0.npy
+    data/mydata/evo_1/frame_1.npy
+    data/mydata/evo_1/frame_2.npy
+    .
+    .
+    .
+data/mydata/evo_2
+    data/mydata/evo_2/frame_0.npy
+    data/mydata/evo_2/frame_1.npy
+    data/mydata/evo_2/frame_2.npy
+    .
+    .
+    .
+```
+Then when using _makepath.py_ you should give the _--path_ argument the value "data/mydata/evo" (along with the other required parameters). Example usage:
+```console
+(venv) name@local:~/CRANE$ python makepath.py --train 100 --valid 50 --test 50 --step 1 --rand 0 --path data/mydata/evo_ --num_frames 200 --window_size 200 --suffix 
+```
+An example of these txt files is provided in the repository
 ## Principal wavenumber analysis
 
 # nonML
