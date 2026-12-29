@@ -40,6 +40,26 @@ An example of these txt files is provided in the repository
 ## Convertion tool
 The code _convert.py_ can be used to produce additional data from a given dataset (or a part thereof). It can convert to vtk or png files and produce derived fields, such as the power spectrum (used in the **principal wavenumber analysis**) or the amplitude expansion (used in **geometry tests**)
 ## Testing process
+The CRANE code, outputs in the CRANE/train_logs folder the information about the trained models. This directory is parsed by the script _test_script_evo_new.py_, where the line:
+```python
+model = compare_losses("train_logs/" + args.model_name, model_class, args.save_path +"/results.txt",device="cpu",apply_div=False)
+```
+selects the training epoch with the lowest validation loss. Then the line:
+```python
+dataloader = get_dataloader(args.test_file_name)
+```
+obtains the dataloader associated with the testset (_args.test_file_name_ is the name of the txt file containing the paths to the testset). These two functions are in the _CRANE/test_tools/ML_tools.py_ library. Then the script inputs the first frame of each evolution to the selected model, whose output is compared with the rest of the evolution. This is what produces the test results that we mention later on in this repository, for convenience they can be put in a folder _CRANE/test_results_. There are options to save .npy files associated with the true and predicted evolutions and to compare derived fields such as the stress tensor (see [PF_PFC_modeling](https://github.com/AngeloMonteleone/-MScThesis-PF_PFC_modeling) for more information).
+```python
+if(args.field_to_evaluate=="stress00"):
+                    toappend = PFC_true.micro_elasticity(0,0,qx,qy,q2)
+                elif(args.field_to_evaluate=="stress01"):
+                    toappend = PFC_true.micro_elasticity(0,1,qx,qy,q2)
+                elif(args.field_to_evaluate=="stress10"):
+                    toappend = PFC_true.micro_elasticity(1,0,qx,qy,q2)
+                elif(args.field_to_evaluate=="stress11"):
+                    toappend = PFC_true.micro_elasticity(1,1,qx,qy,q2)
+```
+Relevant quantities, like energies and field extrema are computed, along with MSE and MAE losses and plots of said quantities.
 ## Atom detection
 There are two scripts which are to be used together, for the detection of atomic centers. The first one is _detect.py_ which uses a simple mechanism to detect the center of mass of each atomic peak. This is to be used both on the true data and on the output data of a NN (for instance the output of a test), producing as a result. Let's say your data is in the aforementioned example directory _data/mydata/evo_n_, and the output data of the model in a directory _test/outdata/evo_n_, tehn this code will add to the file tree information about the atom positions
 ```console
