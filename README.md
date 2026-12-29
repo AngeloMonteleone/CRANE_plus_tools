@@ -37,6 +37,42 @@ Then when using _makepath.py_ you should give the _--path_ argument the value "d
 (venv) name@local:~/CRANE$ python makepath.py --train 100 --valid 50 --test 50 --step 1 --rand 0 --path data/mydata/evo_ --num_frames 200 --window_size 200 --suffix 
 ```
 An example of these txt files is provided in the repository
+## Atom detection
+There are two scripts which are to be used together, for the detection of atomic centers. The first one is _detect.py_ which uses a simple mechanism to detect the center of mass of each atomic peak. This is to be used both on the true data and on the output data of a NN (for instance the output of a test), producing as a result. Let's say your data is in the aforementioned example directory _data/mydata/evo_n_, and the output data of the model in a directory _test/outdata/evo_n_, tehn this code will add to the file tree information about the atom positions
+```console
+(venv) name@local:~/CRANE$ python --path_dir data/mydata --fr_start 0 --fr_end 200 --num_evos 10
+(venv) name@local:~/CRANE$ python --path_dir test/outdata --fr_start 0 --fr_end 200 --num_evos 10
+```
+```console
+data/mydata/evo_0
+    data/mydata/evo_0/frame_0.npy
+    data/mydata/evo_0/atom_positions_frame_0.npy
+    data/mydata/evo_0/frame_1.npy
+    data/mydata/evo_0/atom_positions_frame_1.npy
+    data/mydata/evo_0/frame_2.npy
+    data/mydata/evo_0/atom_positions_frame_2.npy
+    .
+    .
+    .
+```
+and
+```console
+test/outdata/evo_0
+    test/outdata/evo_0/frame_0.npy
+    test/outdata/evo_0/atom_positions_frame_0.npy
+    test/outdata/evo_0/frame_1.npy
+    test/outdata/evo_0/atom_positions_frame_1.npy
+    test/outdata/evo_0/frame_2.npy
+    test/outdata/evo_0/atom_positions_frame_2.npy
+    .
+    .
+    .
+```
+Then using the _distance.py_ code you can get the distance between true and predicted atom positions and have as a result the number of misplaced atoms in the predicted evolution at any given instant. Using:
+```console
+(venv) name@local:~/CRANE$ python distance.py --direc_1 data/mydata --direc_2 test/outdata --fr_start 0 --fr_end 200
+```
+you will have graphs with the number of detected and undetected atoms over time for each evolution, as well as for a statistic on the whole dataset.
 ## Principal wavenumber analysis
 
 # nonML
