@@ -1,8 +1,8 @@
 # CRANE_plus_tools 
-Repository related to non Machine Learning computations for my Master's Thesis. There are two main directories:
+Repository meant to showcase my Master's Thesis work. There are three main directories:
 - nonML: for strictly non Machine Learning studies, such as convergence tests for my simulations and analyisis of the phase space of the PFC model
-- CRANE: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. It is meant to be merged with the content of the repository [CRANE](https://github.com/dlanzo/CRANE), developed my Daniele Lanzoni, one of the co-supervisors of my Thesis
-
+- CRANE: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. In this folder you should copy the source code of [CRANE](https://github.com/dlanzo/CRANE), developed my Daniele Lanzoni, one of the co-supervisors of my Thesis. That code can be used for ML computations and to train the actual models
+- utilties: for libraries for the integration of PFC equations and other utilties. The _utilities/PFC_classes.py_ is described in the repository [PF_PFC_modeling](https://github.com/AngeloMonteleone/-MScThesis-PF_PFC_modeling)
 # CRANE
 ## Dataset production
 There are two codes to produce a dataset:
