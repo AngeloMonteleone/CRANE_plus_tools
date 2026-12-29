@@ -5,6 +5,11 @@ Repository related to non Machine Learning computations for my Master's Thesis. 
 
 # CRANE
 ## Dataset production
+There are two codes to produce a dataset:
+- _test_dataset.py_ using the class PFC_hex
+- _test_dataset_v2.py_ using the class PFC_hex_v2
+The code structure is similar, with some parameters devoted to the constants of the PFC model and others to the scope of the simulation
+
 ## Principal wavenumber analysis
 
 # nonML
