@@ -1,9 +1,15 @@
 # CRANE_plus_tools 
 Repository meant to showcase my Master's Thesis work. There are three main directories:
-- nonML: for strictly non Machine Learning studies, such as convergence tests for my simulations and analyisis of the phase space of the PFC model
-- CRANE: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. This folder contains the source code of [CRANE](https://github.com/dlanzo/CRANE), developed by [Daniele Lanzoni](https://github.com/dlanzo), one of the co-supervisors of my Thesis. That is the code used for ML computations. The `CRANE/train.py` file is a sample of the training algorithm
-- utilties: for libraries for the integration of PFC equations and other utilties. The _utilities/PFC_classes.py_ is described in the repository [PF_PFC_modeling](https://github.com/AngeloMonteleone/-MScThesis-PF_PFC_modeling)
+- `nonML`: for strictly non Machine Learning studies, such as convergence tests for my simulations and analyisis of the phase space of the PFC model
+- `CRANE`: for Machine Learning related tasks, such as codes analysing the output of the trained models, test codes and dataset production. This folder contains the source code of [CRANE](https://github.com/dlanzo/CRANE), developed by [Daniele Lanzoni](https://github.com/dlanzo), one of the co-supervisors of my Thesis. That is the code used for ML computations. The `CRANE/train.py` file is a sample of the training algorithm
+- `utilties`: for libraries for the integration of PFC equations and other utilties. `utilities/PFC_classes.py` is described in the repository [PF_PFC_modeling](https://github.com/AngeloMonteleone/-MScThesis-PF_PFC_modeling)
 # CRANE
+This is an extract from my MSc presentation, exmplaining the network structure.
+
+<p>
+    <img src="NN_architecture.png">
+</p>
+
 ## Dataset production
 There are two codes to produce a dataset:
 - _test_dataset.py_ using the class PFC_hex
